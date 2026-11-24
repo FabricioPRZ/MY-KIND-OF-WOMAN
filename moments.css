@@ -1,0 +1,54 @@
+.little-moments { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: center; padding-block: 90px; }
+.little-moments h2 { font: 500 54px/1.05 var(--serif); margin: 0; }
+.little-moments h2 em { color: var(--accent); font-weight: 400; }
+.little-moments>div>img { margin: 25px 0 0 45px; }
+.moment-card { min-width: 0; padding: 42px; background: #f5e8e7; border: 1px solid var(--line); }
+#moment-content { min-height: 220px; }
+#moment-quote { font: 400 34px/1.25 var(--serif); margin: 0 0 28px; text-wrap: pretty; }
+#moment-chapter { color: var(--muted); font-size: 13px; }
+.moment-actions { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 16px; }
+#random-memory { margin: 24px auto 0; }
+.author-signature-space img { width: 100%; height: 100%; object-fit: contain; }
+/* Touch targets and safe areas apply to every view, including the original site. */
+body { overflow-wrap: break-word; }
+button, a, summary { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (pointer:coarse), (max-width:760px) {
+  .text-link, .site-header nav a, .site-footer>a, .filter, .reading-tools button, .reader-pagination button, summary { min-height: 44px; }
+  .text-link { display: inline-flex; align-items: center; }
+  .site-header nav a { display: inline-flex; align-items: center; }
+  input:not([type=range]), textarea, select, .reading-tools select, .page-choice select { font-size: 16px; }
+}
+@media(max-width:760px) {
+  .little-moments { grid-template-columns: minmax(0,1fr); gap: 24px; padding-block: 58px; }
+  .little-moments>div:first-child { position: relative; padding-right: 65px; }
+  .little-moments h2 { font-size: 42px; }
+  .little-moments>div>img { position: absolute; width: 65px; height: 102px; right: 0; top: 8px; margin: 0; }
+  .moment-card { padding: 25px 22px; }
+  #moment-quote { font-size: 29px; }
+  #moment-content { min-height: 220px; }
+  .moment-actions { gap: 4px 16px; }
+  .site-header { padding-top: max(17px, env(safe-area-inset-top)); }
+  .site-footer { padding-bottom: max(25px,env(safe-area-inset-bottom)); }
+  .contract-screen { padding-left: max(12px,env(safe-area-inset-left)); padding-right: max(12px,env(safe-area-inset-right)); }
+  .contract-navigation { padding-top: max(12px,env(safe-area-inset-top)); }
+  .contract-signatures { grid-template-columns: 1fr; gap: 24px; }
+  .author-signature-space, .signed-image-space { height: 120px; }
+  .contract-signatures .signature-line>p { font-size: 12px; }
+  .signature-methods button { font-size: 13px; flex: 1; }
+  .signature-instructions { font-size: 13px; }
+  #signature-canvas { aspect-ratio: auto; height: 180px; }
+  .lightbox-close { top: max(12px,env(safe-area-inset-top)); }
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .welcome-lily { height: 150%; }
+  .welcome-open { min-height: 60px; }
+  .lightbox[open] { padding-block: 48px 12px; }
+  .lightbox figure img { height: 55dvh; }
+}
+@media (pointer:coarse), (max-width:760px) {
+  .reading-fonts button { width: 44px; min-width: 44px; }
+  .reading-highlighter .swatch { min-width: 44px; min-height: 44px; }
+  .reading-highlighter>div { gap: 2px; }
+  .paper-number { min-height: 44px; }
+}

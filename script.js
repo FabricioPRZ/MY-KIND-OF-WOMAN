@@ -91,6 +91,10 @@ lightbox.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); movePhoto(event.key === 'ArrowLeft' ? -1 : 1); }
 });
 renderAlbum();
+$('#random-memory').addEventListener('click', () => {
+  photoIndex = Math.floor(Math.random() * filteredPhotos.length);
+  renderLightbox(); lightbox.showModal(); syncScrollLock();
+});
 $('#load-song').addEventListener('click', () => {
   const iframe = make('iframe');
   iframe.src = 'https://open.spotify.com/embed/track/6jgkEbmQ2F2onEqsEhiliL';

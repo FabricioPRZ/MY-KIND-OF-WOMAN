@@ -407,6 +407,13 @@
   for (const [id, amount] of [['#font-smaller', -1], ['#font-larger', 1]]) $(id).addEventListener('click', () => { state.fontSize = Math.max(16, Math.min(26, state.fontSize + amount)); paginate(); });
   $('#reader-theme').addEventListener('change', e => { state.theme = e.target.value; applyPreferences(); save(); });
   $('#open-reader').addEventListener('click', () => { root.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' }); });
+  document.addEventListener('mkow:read-chapter', event => {
+    const index = pages.findIndex(page => page.chapter.id === event.detail);
+    if (index < 0) return;
+    jump(index); $('#reader-index').open = false;
+    stage.scrollIntoView({ block: 'start', behavior: 'instant' });
+    spread.focus({ preventScroll: true });
+  });
   $('#export-notes').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify({ ...state, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob), link = make('a');

@@ -7,7 +7,8 @@ vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../book.js'), 'utf8'), 
 const book = bookContext.window.RELATIONSHIP_BOOK;
 const storageKey = `mkow-reader-v2:${book.id}`;
 async function readState(page) { return page.evaluate(key => JSON.parse(localStorage.getItem(key)), storageKey); }
-async function open(page) { await page.goto('/'); await page.locator('#open-reader').click(); }
+async function enterStory(page) { await page.locator('#open-contract').click(); await page.locator('#enter-without-signing').click(); await expect(page.locator('#pagination-status')).toBeHidden(); }
+async function open(page) { await page.goto('/'); await enterStory(page); await page.locator('#open-reader').click(); }
 async function selectText(page, selector, start, end, endSelector = selector) {
   return page.evaluate(({ selector, start, end, endSelector }) => {
     const first = document.querySelector(selector), last = document.querySelector(endSelector);
@@ -35,7 +36,7 @@ test('manuscript is complete and every chapter spans multiple pages', async () =
 });
 test('all sixteen images, eight new photos, filters and keyboard lightbox work', async ({ page }) => {
   const errors = []; page.on('pageerror', error => errors.push(error.message));
-  await page.goto('/');
+  await page.goto('/'); await enterStory(page);
   await expect(page.locator('.photo-card')).toHaveCount(16);
   await page.locator('[data-filter=new]').click();
   await expect(page.locator('.photo-card')).toHaveCount(8);
@@ -73,7 +74,7 @@ test('reader is inline, ribbons and notes persist and can be backed up', async (
   await page.locator('#reader-theme').selectOption('night');
   await chapter(page, 'capitulo-5');
   const position = (await readState(page)).position;
-  await page.reload(); await expect(page.locator('#pagination-status')).toBeHidden();
+  await page.reload(); await enterStory(page); await expect(page.locator('#pagination-status')).toBeHidden();
   await expect(page.locator('#reader')).toHaveAttribute('data-theme', 'night');
   expect((await readState(page)).position).toEqual(position);
   const state = await readState(page);
@@ -112,7 +113,7 @@ test('highlight offsets and colored bookmarks survive responsive repagination', 
   expect(after.highlights).toEqual(before.highlights); expect(after.bookmarks).toEqual(before.bookmarks);
   await indexOpen(page); await page.locator('#highlight-list .saved-jump').click();
   await expect(page.locator('#book-page > .paper-leaf mark')).toHaveCount(1);
-  await page.reload(); await expect(page.locator('#pagination-status')).toBeHidden();
+  await page.reload(); await enterStory(page); await expect(page.locator('#pagination-status')).toBeHidden();
   await expect(page.locator('#book-page > .paper-leaf mark')).toHaveCount(1);
   await indexOpen(page); await page.locator('#highlight-list .remove-saved').click();
   expect((await readState(page)).highlights).toHaveLength(0);

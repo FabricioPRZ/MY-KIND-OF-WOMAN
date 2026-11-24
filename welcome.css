@@ -1,0 +1,110 @@
+/* The welcome and contract are document views; the original site stays intact. */
+#welcome-screen[hidden], #contract-screen[hidden], #site-content[hidden],
+#contract-screen [hidden] { display: none !important; }
+.welcome-screen {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%, #fffaf5 0%, #faf0ec 48%, #edcfd7 100%);
+  padding: max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
+}
+.welcome-garden { position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+.welcome-lily { position: absolute; width: auto; height: 110%; max-width: none; object-fit: contain; }
+.lily-left { left: -7%; bottom: -24%; transform: rotate(26deg); }
+.lily-right { right: -5%; bottom: -22%; transform: rotate(-30deg) scaleX(-1); }
+.lily-far { left: 24%; bottom: -61%; height: 105%; transform: rotate(-18deg); opacity: .3; }
+.lily-top { right: 21%; top: -65%; height: 98%; transform: rotate(158deg); opacity: .2; }
+.welcome-open { display: flex; align-items: center; justify-content: center; gap: 48px; min-width: 220px; min-height: 74px; padding: 18px 35px; border: 1px solid #be8b9c; border-radius: 3px; background: #fffbf8; color: #754254; box-shadow: 0 10px 35px #70435412; font: 500 32px var(--serif); }
+.welcome-open span:last-child { font: 22px var(--sans); }
+.welcome-noscript { position: fixed; bottom: 20px; left: 20px; right: 20px; padding: 16px; margin: auto; text-align: center; background: var(--paper); font-size: 14px; }
+.contract-screen { background: #f2e5e3; min-height: 100svh; padding: 0 28px 80px; }
+.contract-navigation { width: min(880px,100%); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; }
+.contract-navigation>span { color: var(--muted); font-size: 12px; }
+.contract-paper { width: min(880px,100%); margin: auto; background: #fffdf8; border: 1px solid #e1cfca; padding: 60px 85px; box-shadow: 0 14px 50px #643e4810; }
+.contract-heading { text-align: center; margin-bottom: 46px; }
+.contract-heading>img { width: 75px; height: 118px; margin: 0 auto 25px; }
+.contract-heading .eyebrow { font-size: 10px; margin: 0 0 15px; }
+.contract-heading h1 { font: 500 clamp(40px,5vw,58px)/1.05 var(--serif); color: var(--ink); margin: 0; text-wrap: balance; }
+.contract-saved-banner { margin-top: 25px; border-block: 1px solid var(--line); padding: 17px 10px; }
+.contract-saved-banner p { font: 13px var(--sans); color: var(--muted); max-width: none; }
+.contract-saved-banner .text-link { margin-top: 5px; }
+.contract-body { font: 22px/1.45 var(--serif); overflow-wrap: anywhere; }
+.contract-body p { margin: 0 0 1em; }
+.contract-body h2 { font: 500 34px/1.1 var(--serif); margin: 42px 0 24px; text-wrap: balance; }
+.contract-body ol { margin: 0; padding-left: 1.15em; }
+.contract-body li { padding-left: .3em; margin-bottom: 1em; }
+.contract-body li::marker { color: var(--accent); }
+.contract-body strong { font-weight: 600; }
+.contract-signing { margin-top: 42px; padding-top: 32px; border-top: 1px solid var(--line); }
+.contract-signing h2 { font: 500 36px/1.1 var(--serif); margin-bottom: 16px; }
+.signing-intro { font-size: 14px; color: var(--muted); max-width: 52ch; }
+.contract-signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin: 30px 0 36px; }
+.signature-line>span { font-size: 12px; }
+.signature-line>p { font-size: 11px; margin-top: 10px; color: var(--muted); }
+.author-signature-space, .signed-image-space { height: 105px; border-bottom: 1px solid #bfa5a8; display: flex; align-items: end; justify-content: center; min-width: 0; }
+.signed-image-space { position: relative; }
+.signed-image-space img { width: 100%; height: 100%; object-fit: contain; }
+#signature-pending { align-self: center; font: italic 20px var(--serif); color: var(--muted); }
+.signature-form { margin: 0; }
+.signature-methods { display: flex; gap: 8px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.signature-methods button { font-size: 12px; padding: 10px 12px; min-height: 44px; border-bottom: 2px solid transparent; }
+.signature-methods button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+.signature-instructions { font-size: 12px; color: var(--muted); margin: 10px 0; }
+.signature-canvas-wrap { position: relative; background: #fbf5f0; border: 1px solid #c9a7b1; border-radius: 4px; }
+#signature-canvas { display: block; width: 100%; height: auto; aspect-ratio: 25 / 8; cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
+#signature-placeholder { pointer-events: none; position: absolute; inset: 0; display: grid; place-items: center; font: italic 26px var(--serif); color: #9a7b86; }
+.signature-edit-actions { display: flex; justify-content: space-between; gap: 16px; }
+.signature-edit-actions button { min-height: 44px; padding: 8px 0; font-size: 12px; }
+#type-signature-panel label { display: block; font-size: 13px; margin-bottom: 10px; }
+#signature-name { width: 100%; border: 1px solid var(--line); border-radius: 4px; background: #fbf5f0; padding: 14px; font-size: 20px; color: var(--ink); }
+.signature-storage-note { font-size: 11px; color: var(--muted); margin: 17px 0 23px; max-width: 55ch; }
+.signature-status { min-height: 20px; font-size: 13px; color: var(--accent); margin: 15px 0; }
+.signature-status[data-error=true] { color: #9b343b; }
+.signed-contract-actions>.button { width: 100%; }
+.signed-contract-actions>div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 12px; }
+#cancel-signature-edit, #enter-without-signing { display: flex; width: fit-content; margin-top: 8px; }
+.contract-closing-note { border-top: 1px solid var(--line); padding-top: 25px; margin-top: 32px; font: italic 20px/1.35 var(--serif); color: var(--muted); }
+#view-contract { font-size: 11px; color: var(--muted); }
+@media(hover:hover) and (pointer:fine) {
+  .welcome-open:hover { background: #fff; border-color: #945263; }
+  .signature-edit-actions button:hover:not(:disabled), .signature-methods button:hover { color: var(--accent); }
+}
+@media(max-width:760px) {
+  .welcome-open { min-width: 185px; min-height: 68px; gap: 40px; font-size: 30px; }
+  .welcome-lily { height: 80%; }
+  .lily-left { left: -42%; bottom: -13%; transform: rotate(22deg); }
+  .lily-right { right: -43%; bottom: -10%; transform: rotate(-25deg) scaleX(-1); }
+  .lily-far { height: 60%; left: 16%; bottom: -35%; }
+  .lily-top { height: 64%; top: -39%; right: -3%; }
+  .contract-screen { padding: 0 12px 40px; }
+  .contract-navigation { padding: 12px 4px; gap: 12px; }
+  .contract-navigation>span { font-size: 10px; text-align: right; }
+  .contract-paper { padding: 35px 23px; }
+  .contract-heading { margin-bottom: 34px; }
+  .contract-heading>img { width: 65px; height: 102px; margin-bottom: 20px; }
+  .contract-heading h1 { font-size: 42px; }
+  .contract-body { font-size: 21px; }
+  .contract-body h2 { font-size: 31px; margin-top: 34px; }
+  .contract-signing h2 { font-size: 32px; }
+  .contract-signatures { gap: 20px; margin-block: 25px; }
+  .signature-line>p { font-size: 10px; }
+  .author-signature-space, .signed-image-space { height: 85px; }
+  #signature-pending { font-size: 16px; text-align: center; }
+  #signature-canvas { aspect-ratio: 25 / 11; }
+  #signature-placeholder { font-size: 23px; }
+  .signature-methods { gap: 0; }
+  .signature-methods button { padding-inline: 8px; font-size: 11px; }
+  .signature-storage-note { font-size: 12px; }
+  #save-signature { width: 100%; }
+  .signed-contract-actions>div { display: grid; gap: 3px; }
+}
+@media(max-width:360px) {
+  .contract-paper { padding: 30px 19px; }
+  .contract-heading h1 { font-size: 38px; }
+  .contract-signatures { grid-template-columns: 1fr; gap: 24px; }
+  .author-signature-space { height: 55px; }
+  .signed-image-space { height: 110px; }
+}

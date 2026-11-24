@@ -16,12 +16,72 @@
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="welcome.css">
+  <link rel="stylesheet" href="moments.css">
+  <link rel="stylesheet" href="music.css">
+  <script src="contract.js" defer></script>
+  <script src="welcome.js" defer></script>
   <script src="book.js" defer></script>
   <script src="script.js" defer></script>
   <script src="reader.js" defer></script>
+  <script src="moments.js" defer></script>
+  <script src="music-config.js" defer></script>
+  <script src="music.js" defer></script>
 </head>
 
 <body>
+  <section id="welcome-screen" class="welcome-screen" aria-label="Una bienvenida para ti">
+    <div class="welcome-garden" aria-hidden="true">
+      <img class="welcome-lily lily-left" src="public/botanical.svg" alt="" width="210" height="330">
+      <img class="welcome-lily lily-right" src="public/botanical.svg" alt="" width="210" height="330">
+      <img class="welcome-lily lily-far" src="public/botanical.svg" alt="" width="210" height="330">
+      <img class="welcome-lily lily-top" src="public/botanical.svg" alt="" width="210" height="330">
+    </div>
+    <button id="open-contract" class="welcome-open" type="button"><span>Abrir</span><span aria-hidden="true">↗</span></button>
+  </section>
+
+  <section id="contract-screen" class="contract-screen" aria-labelledby="contract-title" hidden>
+    <nav class="contract-navigation" aria-label="Navegación del contrato">
+      <button id="back-to-welcome" class="text-link" type="button">← Volver</button>
+      <span>Una promesa escrita con amor</span>
+    </nav>
+    <article id="contract-document" class="contract-paper">
+      <header class="contract-heading">
+        <img src="public/botanical.svg" alt="" width="75" height="118">
+        <p class="eyebrow">Lirios para mi delirio</p>
+        <h1 id="contract-title" tabindex="-1">Nuestro primer contrato</h1>
+        <div id="contract-saved-banner" class="contract-saved-banner" hidden><p>Tu firma ya está guardada en este navegador.</p><button id="continue-saved" class="text-link" type="button">Volver a nuestra historia →</button></div>
+      </header>
+      <div id="contract-body" class="contract-body"></div>
+      <section class="contract-signing" aria-labelledby="signature-heading">
+        <h2 id="signature-heading">Si tú también quieres.</h2>
+        <p class="signing-intro" id="signing-intro">Este espacio es para tu firma, con la ilusión de seguir escribiendo nuestra historia.</p>
+        <div class="contract-signatures">
+          <div class="signature-line author-signature"><span>Mi firma:</span><div class="author-signature-space"><img id="author-signature-image" alt="Firma de Fabricio Pérez"></div><p>Fabricio Pérez</p></div>
+          <div class="signature-line her-signature"><span>Tu firma:</span><div class="signed-image-space"><img id="saved-signature-image" alt="Tu firma sobre nuestro contrato" hidden><span id="signature-pending">Aquí quedará tu firma</span></div><p id="signature-date">Fecha: por escribir juntos</p></div>
+        </div>
+        <form id="signature-form" class="signature-form">
+          <div class="signature-methods" role="group" aria-label="Cómo quieres firmar"><button id="draw-signature-mode" type="button" aria-pressed="true">Dibujar mi firma</button><button id="type-signature-mode" type="button" aria-pressed="false">Escribir mi nombre</button></div>
+          <div id="draw-signature-panel">
+            <p id="signature-instructions" class="signature-instructions">Firma con tu dedo, ratón o lápiz dentro del recuadro.</p>
+            <div class="signature-canvas-wrap"><canvas id="signature-canvas" width="1000" height="320" aria-label="Lienzo para dibujar tu firma" aria-describedby="signature-instructions">Puedes usar la opción «Escribir mi nombre» para firmar con el teclado.</canvas><span id="signature-placeholder" aria-hidden="true">Tu firma, aquí…</span></div>
+            <div class="signature-edit-actions"><button id="undo-signature" type="button" disabled>↶ Deshacer</button><button id="clear-signature" type="button" disabled>Borrar firma</button></div>
+          </div>
+          <div id="type-signature-panel" hidden><label for="signature-name">Escribe tu nombre para crear tu firma</label><input id="signature-name" name="signatureName" type="text" autocomplete="name" maxlength="100" placeholder="Tu nombre"><p class="signature-instructions">Tu nombre aparecerá como firma en el contrato.</p></div>
+          <p class="signature-storage-note">La firma se guarda solo en este navegador. Puedes descargar el contrato firmado para conservar una copia.</p>
+          <button id="save-signature" class="button primary" type="submit" disabled>Firmar y guardar <span aria-hidden="true">♡</span></button>
+        </form>
+        <p id="signature-status" class="signature-status" role="status" aria-live="polite"></p>
+        <div id="signed-contract-actions" class="signed-contract-actions" hidden><button id="enter-story" class="button primary" type="button">Entrar a nuestra historia <span aria-hidden="true">→</span></button><div><button id="download-contract" class="text-link" type="button">Descargar contrato firmado ↓</button><button id="edit-signature" class="text-link" type="button">Volver a firmar</button></div></div>
+        <button id="cancel-signature-edit" class="text-link" type="button" hidden>Conservar mi firma anterior</button>
+        <button id="enter-without-signing" class="text-link" type="button">Ahora no; ir a nuestra historia →</button>
+      </section>
+      <p id="contract-closing-note" class="contract-closing-note"></p>
+    </article>
+  </section>
+  <noscript><p class="welcome-noscript">Activa JavaScript para abrir el contrato, firmar y leer nuestra historia.</p></noscript>
+  <div id="site-content" hidden inert>
+
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="My Kind of Woman, inicio"><img src="public/flower.svg" alt="" width="27"
@@ -103,6 +163,7 @@
           recuerdos para volver a vivir</span>
       </div>
       <div class="photo-grid" id="photo-grid"></div>
+      <button id="random-memory" class="text-link" type="button">Llévame a un recuerdo al azar <span aria-hidden="true">↗</span></button>
       <noscript>
         <p>Activa JavaScript para explorar el álbum y usar el lector.</p>
       </noscript>
@@ -252,12 +313,17 @@
         </div>
       </div>
     </section>
+    <section class="little-moments wrap" aria-labelledby="moments-title">
+      <div><p class="eyebrow">Palabras a las que volver</p><h2 id="moments-title">Para cuando<br><em>me extrañes.</em></h2><img src="public/botanical.svg" width="90" height="141" alt="" loading="lazy"></div>
+      <div class="moment-card"><div id="moment-content" aria-live="polite" aria-atomic="true"><blockquote id="moment-quote"></blockquote><p id="moment-chapter"></p></div><div class="moment-actions"><button id="next-moment" class="text-link" type="button">Otra frase ♡</button><button id="read-moment" class="text-link" type="button">Leer este capítulo →</button></div></div>
+    </section>
     <section class="closing wrap"><img src="public/flower.svg" alt="" width="45" height="45" loading="lazy">
       <p>Lo mejor de esta historia es que</p>
       <h2>todavía la estamos <em>viviendo.</em></h2><span>Continuará, contigo.</span>
     </section>
   </main>
   <footer class="site-footer wrap"><a class="brand" href="#inicio">My Kind of Woman</a>
+    <button id="view-contract" class="text-link" type="button">Nuestro contrato ♡</button>
     <a href="#inicio">Volver al principio ↑</a>
   </footer>
   <dialog id="lightbox" class="lightbox" aria-label="Fotografía ampliada"><button class="icon-button lightbox-close"
@@ -268,6 +334,13 @@
     </figure><button class="icon-button" id="next-photo" aria-label="Foto siguiente">→</button>
   </dialog>
 
+  </div>
+  <audio id="background-song" loop preload="none"></audio>
+  <aside id="background-player" class="background-player" aria-label="Música de fondo" hidden>
+    <div class="music-main"><button id="music-toggle" type="button" aria-label="Reproducir música de fondo">▶</button><div class="music-label">Nuestra canción<small id="music-state">En pausa</small></div><button id="music-options" type="button" aria-label="Ajustar volumen" aria-expanded="false" aria-controls="music-settings">♫</button></div>
+    <div id="music-settings" class="music-settings" hidden><label for="music-volume">Volumen<input id="music-volume" type="range" min="0" max="100" value="30"></label><p>Si tu teléfono controla el volumen, usa sus botones laterales.</p></div>
+    <p id="music-error" role="status" hidden></p>
+  </aside>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 
