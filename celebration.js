@@ -37,7 +37,15 @@ document.addEventListener('DOMContentLoaded',()=>{
     }else{
      let t=i/total*Math.PI*2;
      const radius=Math.min(shape.clientWidth,shape.clientHeight)*.34;
-     if(kind==='circle'){x=Math.cos(t)*radius;y=Math.sin(t)*radius}
+     if(kind==='circle'){
+      const ringX=radius*1.28;
+      const ringZ=radius*.62;
+      x=Math.cos(t)*ringX;
+      y=0;
+      z=Math.sin(t)*ringZ;
+      rotate=90-t*180/Math.PI;
+      scale=.82+(Math.sin(t)*.17);
+     }
      if(kind==='diamond'){
       const side=i%4,step=Math.floor(i/4),perSide=Math.ceil(total/4),u=(step+.5)/perSide;
       const points=[[0,-radius],[radius,0],[0,radius],[-radius,0]];
