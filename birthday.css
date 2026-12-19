@@ -1,0 +1,93 @@
+:root {
+  --paper: #f4faff;
+  --white: #ffffff;
+  --blush: #f8e7ee;
+  --rose: #edcbd9;
+  --ink: #34495b;
+  --muted: #718596;
+  --accent: #a65f80;
+  --line: #d7e8f2;
+  --baby-blue: #dff3ff;
+  --baby-blue-deep: #b9e4f8;
+}
+body { background: var(--paper); color: var(--ink); }
+.site-header { background: #f8fcff; border-color: #d8eaf4; }
+.brand, .site-header nav a, .header-note { color: #496477; }
+.hero { position: relative; }
+.hero::before { content: "♡"; position: absolute; top: 8%; left: 42%; color: #b9e4f8; font: 90px var(--serif); opacity: .45; pointer-events: none; }
+.birthday-kicker { color: #a65f80; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 16px; }
+.hero-description { max-width: 49ch; }
+.button.primary { background: #b9e4f8; color: #34566b; border-color: #b9e4f8; }
+.button.primary:hover { background: #a5d9f2; }
+.hero-album .hero-photo { border-color: #d9ecf7; }
+.intro-section { background: linear-gradient(135deg,#e7f6ff 0%,#f8eaf0 100%); }
+.love-details article { border-color: #d8e7ef; }
+.birthday-feature { display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; gap: clamp(32px,6vw,84px); padding-block: 84px 96px; }
+.birthday-feature-copy h2 { font: 500 clamp(42px,5vw,66px)/1.02 var(--serif); margin-bottom: 22px; }
+.birthday-feature-copy h2 em, .filmstrip-heading h2 em { color: #a65f80; }
+.birthday-feature-copy>p:not(.eyebrow) { color: var(--muted); max-width: 42ch; line-height: 1.8; }
+.birthday-dedication { display: inline-block; margin-top: 25px; color: #a65f80; font: italic 20px var(--serif); }
+.birthday-video-shell { position: relative; padding: 16px; background: #fff; border: 1px solid #d9eaf4; box-shadow: 0 22px 60px #83b8d322; transform: rotate(.5deg); }
+.birthday-video-shell video { display: block; width: 100%; max-height: 650px; aspect-ratio: 9/16; object-fit: contain; background: #17232d; }
+.video-sticker { position: absolute; z-index: 1; top: -17px; right: 20px; padding: 9px 18px; border-radius: 30px; background: #f4dce7; color: #92516d; font: italic 17px var(--serif); transform: rotate(4deg); }
+.video-caption { padding: 14px 8px 3px; text-align: center; color: var(--muted); font: italic 17px var(--serif); }
+.filmstrip-section { overflow: hidden; padding: 90px 0 72px; background: linear-gradient(180deg,#e4f5ff 0%,#f5e9f0 100%); }
+.filmstrip-heading { display: grid; grid-template-columns: 1fr 1fr; align-items: end; column-gap: 35px; margin-bottom: 45px; }
+.filmstrip-heading .eyebrow { grid-column: 1/-1; margin-bottom: 12px; }
+.filmstrip-heading h2 { font: 500 clamp(42px,5vw,64px)/1.02 var(--serif); }
+.filmstrip-heading>p:last-child { color: var(--muted); line-height: 1.8; max-width: 43ch; justify-self: end; }
+.filmstrip-lanes { display: grid; gap: 20px; }
+.filmstrip-track { --film-speed: 78s; display: flex; width: max-content; gap: 15px; padding: 18px 0; background: #344d60; position: relative; animation: film-roll var(--film-speed) linear infinite; }
+.filmstrip-track::before, .filmstrip-track::after { content: ""; position: absolute; left: 0; right: 0; height: 9px; background: repeating-linear-gradient(90deg,#e6f5fc 0 12px,transparent 12px 25px); opacity: .95; }
+.filmstrip-track::before { top: 4px; }
+.filmstrip-track::after { bottom: 4px; }
+.filmstrip-track-two { --film-speed: 92s; animation-direction: reverse; }
+.filmstrip-lanes:hover .filmstrip-track { animation-play-state: paused; }
+.film-frame { width: clamp(145px,18vw,230px); height: clamp(170px,22vw,275px); flex: 0 0 auto; padding: 13px 9px 8px; position: relative; display: flex; flex-direction: column; gap: 6px; }
+.film-frame img, .film-frame video { display: block; width: 100%; height: calc(100% - 15px); object-fit: cover; background: #1b2933; }
+.film-frame figcaption { color: #eaf7ff; font: 10px var(--sans); letter-spacing: .15em; text-align: center; }
+.filmstrip-footnote { text-align: center; color: #6e8090; font: italic 19px var(--serif); padding: 30px 18px 0; }
+.letter-section { position: relative; }
+.letter-paper { background: #fffdfd; border-color: #efd9e2; box-shadow: 0 20px 55px #d5b7c522; }
+.letter-content p, #letter-content p { line-height: 1.85; }
+.letter-greeting { color: #a65f80; }
+.song-section { background: #eaf6fc; }
+.song-section .video-frame video { background: #273746; }
+.closing { text-align: center; }
+.closing h2 em { color: #a65f80; }
+.site-footer { border-color: #d7e8f2; }
+@keyframes film-roll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .filmstrip-track { animation: none; }
+}
+@media (max-width: 760px) {
+  .birthday-feature { grid-template-columns: 1fr; gap: 32px; padding-block: 55px 68px; }
+  .birthday-feature-copy h2 { font-size: 44px; }
+  .birthday-video-shell { width: min(100%,460px); margin: 0 auto; padding: 10px; }
+  .birthday-video-shell video { max-height: 72svh; }
+  .filmstrip-section { padding-block: 58px 48px; }
+  .filmstrip-heading { grid-template-columns: 1fr; gap: 16px; margin-bottom: 28px; }
+  .filmstrip-heading .eyebrow { grid-column: auto; }
+  .filmstrip-heading h2 { font-size: 44px; }
+  .filmstrip-heading>p:last-child { justify-self: start; }
+  .filmstrip-track { gap: 9px; padding-block: 15px; }
+  .film-frame { width: 145px; height: 178px; padding: 12px 7px 7px; }
+  .filmstrip-footnote { font-size: 17px; }
+}
+
+/* Pequeñas cartas inspiradas en la trilogía favorita de Lara Jean */
+.movie-quote { position: relative; max-width: 880px; margin-inline: auto; padding: 50px clamp(22px,6vw,76px); text-align: center; border-block: 1px solid #d7e8f2; }
+.movie-quote-one { margin-top: 12px; margin-bottom: 18px; }
+.movie-quote-two { margin-top: 20px; margin-bottom: 28px; }
+.movie-quote-three { margin-top: 60px; margin-bottom: 45px; background: linear-gradient(120deg,#e5f5ff,#fff7fa); border: 1px solid #d9eaf4; border-radius: 4px; }
+.movie-quote .quote-mark { display: block; color: #b9dff2; font: 76px/.65 var(--serif); }
+.movie-quote blockquote { margin: 16px auto 12px; color: #526a7c; font: italic 500 clamp(24px,3.4vw,37px)/1.2 var(--serif); }
+.movie-quote p { margin: 0; color: #9b7184; font-size: 11px; letter-spacing: .08em; }
+.movie-quote cite { font-style: italic; letter-spacing: 0; }
+.movie-quote .quote-dedication { display: block; max-width: 56ch; margin: 20px auto 0; color: #718596; font: italic 17px/1.65 var(--serif); }
+@media (max-width: 760px) {
+  .movie-quote { padding: 38px 22px; }
+  .movie-quote blockquote { font-size: 27px; }
+  .movie-quote .quote-dedication { font-size: 16px; }
+}

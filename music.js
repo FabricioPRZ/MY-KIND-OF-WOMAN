@@ -52,7 +52,7 @@
     if (player.hidden) pause();
   });
   // Keep the two sound sources from speaking over each other.
-  document.querySelector('video').addEventListener('play', pause);
+  document.querySelectorAll('video').forEach(video => video.addEventListener('play', pause));
   get('load-song').addEventListener('click', pause);
   get('music-options').addEventListener('click', () => {
     const panel = get('music-settings'); panel.hidden = !panel.hidden;

@@ -4,10 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fbf6f2">
+  <meta name="theme-color" content="#dff3ff">
   <meta name="description"
-    content="Un pequeño lugar para nosotros: fotografías, cartas y una historia que todavía seguimos escribiendo.">
-  <title>My Kind of Woman · Nuestro pequeño universo</title>
+    content="Una celebración para la persona que hace más bonito mi mundo. Feliz cumpleaños, mi amor.">
+  <title>Feliz cumpleaños, mi amor · My Kind of Woman</title>
   <link rel="icon" href="public/flower.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="welcome.css">
   <link rel="stylesheet" href="moments.css">
   <link rel="stylesheet" href="music.css">
+  <link rel="stylesheet" href="birthday.css">
   <script src="contract.js" defer></script>
   <script src="welcome.js" defer></script>
   <script src="book.js" defer></script>
@@ -27,6 +28,7 @@
   <script src="moments.js" defer></script>
   <script src="music-config.js" defer></script>
   <script src="music.js" defer></script>
+  <script src="birthday.js" defer></script>
 </head>
 
 <body>
@@ -88,18 +90,19 @@
         height="27"> <span>My Kind of Woman</span></a>
     <nav aria-label="Navegación principal"><a href="#nosotros">Nosotros</a><a href="#recuerdos">Recuerdos</a><a
         href="#libro">El libro</a><a href="#carta">Para ti</a></nav>
-    <a class="header-note" href="#cancion">Nuestra canción <span aria-hidden="true">♫</span></a>
+    <a class="header-note" href="#video-cumpleanos">Tu video especial <span aria-hidden="true">♡</span></a>
   </header>
   <main id="contenido">
     <section class="hero wrap" id="inicio">
       <div class="hero-copy">
         <p class="eyebrow"><span class="tiny-flower" aria-hidden="true">✿</span> Para ti, con todo mi amor</p>
-        <h1>Mi lugar favorito<br>siempre vas a<br>ser <em>tú.</em></h1>
+        <p class="birthday-kicker">19 de diciembre · Hoy celebramos tu vida</p>
+        <h1>Hoy el mundo<br>celebra a <em>su persona</em><br>más bonita.</h1>
         <p class="hero-description">Un pedacito de nosotros. De lo que hemos vivido,<br class="desktop-break"> de lo que
           siento por ti y de todo lo que nos falta.</p>
-        <a class="button primary" href="#libro">Una historia para ti <span aria-hidden="true">↗</span></a>
+        <a class="button primary" href="#libro">Un cumpleaños para recordar <span aria-hidden="true">↗</span></a>
         <a class="text-link" href="#recuerdos">Perdernos en nuestros recuerdos <span aria-hidden="true">→</span></a>
-        <div class="hero-footnote"><span class="fine-line"></span> Hecho de momentos, escrito con amor.</div>
+        <div class="hero-footnote"><span class="fine-line"></span> Hecho de recuerdos, sueños y muchísimo amor.</div>
       </div>
       <div class="hero-album">
         <img class="botanical botanical-hero" src="public/botanical.svg" alt="" width="210" height="330">
@@ -118,6 +121,42 @@
       <a class="hero-bottom" href="#nosotros"><span>Un lugar al que siempre puedes volver</span><span
           aria-hidden="true">↓</span></a>
     </section>
+    <section class="movie-quote movie-quote-one wrap" aria-label="Guiño inspirado en A todos los chicos de los que me enamoré">
+      <span class="quote-mark" aria-hidden="true">“</span><blockquote>Si tuviera que escribir una carta de amor, la tuya sería la primera.</blockquote>
+      <p>— Un guiño a <cite>A todos los chicos de los que me enamoré</cite></p><span class="quote-dedication">Porque hay cosas que solo me salen bien cuando te las escribo. ♡</span>
+    </section>
+    <section class="movie-quote movie-quote-extra wrap" aria-label="Guiño romántico inspirado en la trilogía">
+      <span class="quote-mark" aria-hidden="true">“</span><blockquote>A veces el corazón escribe lo que la voz todavía no se atreve a decir.</blockquote>
+    <section class="birthday-feature wrap" id="video-cumpleanos" aria-labelledby="birthday-video-title">
+      <div class="birthday-feature-copy">
+        <p class="eyebrow">Una sorpresa hecha para ti · 19.12</p>
+        <h2 id="birthday-video-title">Hay algo que<br><em>quiero que veas.</em></h2>
+        <p>Le di play a todos estos recuerdos mientras preparaba algo especial. Este video es para ti, con todo mi amor. Sube un poquito el volumen y disfrútalo.</p>
+        <span class="birthday-dedication">Para la cumpleañera más bonita del mundo ♡</span>
+      </div>
+      <div class="birthday-video-shell">
+        <span class="video-sticker">Feliz cumpleaños</span>
+        <video id="birthday-video" controls playsinline preload="metadata" poster="public/foto10.jpeg" aria-label="Video especial de cumpleaños para ti">
+          <source src="public/lv_7702626843647642900_20261218181720.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+        <p class="video-caption">Ojalá pudiera estar ahí para abrazarte mientras lo ves. ♡</p>
+      </div>
+    </section>
+    <section class="filmstrip-section" id="recuerdos-pelicula" aria-labelledby="filmstrip-title">
+      <div class="wrap filmstrip-heading">
+        <p class="eyebrow">Pequeños instantes, recuerdos inmensos</p>
+        <h2 id="filmstrip-title">Nuestra película<br><em>favorita eres tú.</em></h2>
+        <p>Un montón de momentos que quisiera volver a vivir contigo. Las imágenes y los videos pasan en silencio, para que puedas mirarlos a tu ritmo.</p>
+      </div>
+      <div class="filmstrip-lanes" id="birthday-filmstrips" aria-label="Carrusel de fotografías y videos de nuestros recuerdos">
+        <div class="filmstrip-track filmstrip-track-one" data-filmstrip="one"></div>
+        <div class="filmstrip-track filmstrip-track-two" data-filmstrip="two"></div>
+      </div>
+      <p class="filmstrip-footnote">Cada fotograma guarda un pedacito de lo feliz que me hace compartir la vida contigo. ♡</p>
+    </section>
+      <p>— Entre cartas y confesiones · <cite>A todos los chicos de los que me enamoré</cite></p>
+    </section>
     <section class="intro-section" id="nosotros">
       <div class="wrap intro-grid">
         <div>
@@ -126,7 +165,7 @@
             width="100" height="157" loading="lazy">
         </div>
         <div class="intro-body">
-          <p class="lead">Ella ama los lirios y yo la amo a ella.</p>
+          <p class="lead">Hoy celebro el día en que llegó al mundo una de mis personas favoritas.</p>
           <p>Hay cosas que se quedan: un mensaje de cumpleaños, dos horas y media de camino, tres cartas y una pregunta.
             Este lugar guarda un poco de todo lo que hemos vivido.</p>
           <div class="love-details">
@@ -149,10 +188,10 @@
     <section class="album-section wrap section-space" id="recuerdos">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">02 / Nuestro álbum</p>
-          <h2>Si pudiera guardar<br><em>un instante…</em></h2>
+          <p class="eyebrow">02 / Nuestra película</p>
+          <h2>Si pudiera guardar<br><em>todos los instantes.</em></h2>
         </div>
-        <p>Guardaría todos estos.<br>Los días especiales y los días que<br>se volvieron especiales contigo.</p>
+        <p>Porque contigo hasta los días más sencillos se vuelven especiales.</p>
       </div>
       <div class="album-toolbar">
         <div class="filters" role="group" aria-label="Filtrar fotografías"><button class="filter active"
@@ -269,6 +308,12 @@
         </details>
       </section>
     </section>
+    <section class="movie-quote movie-quote-two wrap" aria-label="Guiño inspirado en P. D. Todavía te quiero">
+      <span class="quote-mark" aria-hidden="true">“</span><blockquote>No quiero quererte a medias; quiero compartir contigo hasta los días más comunes.</blockquote>
+      <p>— Un guiño a <cite>A todos los chicos: P. D. Todavía te quiero</cite></p><span class="quote-dedication">Que nunca nos falten ganas de seguir descubriéndonos.</span>
+    </section>
+    <section class="movie-quote movie-quote-extra wrap" aria-label="Guiño romántico inspirado en la trilogía">
+      <span class="quote-mark" aria-hidden="true">“</span><blockquote>No quiero una historia de película; quiero una historia nuestra, con días reales y amor del bueno.</blockquote>
     <section class="letter-section wrap section-space" id="carta">
       <div class="letter-aside">
         <p class="eyebrow">04 / De mí, para ti</p>
@@ -276,24 +321,25 @@
       </div>
       <article class="letter-paper"><img class="letter-flower" src="public/flower.svg" alt="" width="54" height="54"
           loading="lazy">
-        <p class="letter-greeting">Mi amor,</p>
+        <p class="letter-greeting">Feliz cumpleaños, mi amor:</p>
         <div id="letter-content">
-          <p>Desde que llegaste a mi vida, las cosas tienen un color diferente. No sé exactamente cómo explicarlo, pero
-            el mundo es un lugar más bonito cuando estás tú en él.</p>
-          <p>Me encanta cómo me tratas —con esa mezcla de dulzura y honestidad que te caracteriza—. Me encanta que pueda
-            ser yo mismo contigo, sin máscaras, sin filtros.</p>
-          <p>Me encantan tus ojos, esos que a veces me miran y me hacen olvidar lo que iba a decir. Me encanta tu
-            inteligencia, esa que me desafía y me hace querer ser mejor cada día.</p>
-          <p>Me encanta tu manera de ser. Toda entera, sin excepción.</p>
-          <p>Te quiero mucho, más de lo que sé expresar.</p>
+          <p>Hoy quiero celebrar tu vida, pero también quiero aprovechar este día para recordarte lo inmensamente importante que eres para mí. Desde que llegaste, hay una parte de mi mundo que se siente más bonita. Eres de las personas más importantes de mi vida, mi amor, mi compañera y una de las cosas más hermosas que me han pasado.</p>
+          <p>No quiero imaginar mi futuro sin ti. Cuando pienso en lo que viene, me descubro soñando contigo: con los lugares que todavía nos faltan, los días cotidianos, los planes que construiremos, el día en que podamos casarnos y la familia que algún día me encantaría formar a tu lado. No sé qué nos tenga preparado la vida, pero sí sé que quiero caminarla contigo.</p>
+          <p>Quiero que nunca dudes de lo mucho que te amo. Ni los malos ratos, ni las rachas difíciles, ni los momentos en los que las cosas no salgan como esperamos van a hacer que mi amor por ti disminuya. Al contrario: quiero aprender contigo, cuidarnos mejor y seguir eligiéndote. Lo que siento por ti no depende de que todos los días sean perfectos; también quiero estar en los días complicados, tomar tu mano y recordarte que no estás sola.</p>
+          <p>Eres una de mis motivaciones más grandes para salir adelante, para echarle ganas a la vida y para convertirme en alguien de quien podamos sentirnos orgullosos. Me inspiras muchísimo, pero también quiero que sepas que no tienes que poder con todo ni ser fuerte a cada instante. Siempre puedes contar conmigo. Siempre, siempre voy a estar para escucharte, acompañarte, abrazarte y apoyarte en lo que esté a mi alcance.</p>
+          <p>Gracias por todo el tiempo que has compartido conmigo, por cada momento, por las veces que has estado para mí, por tu paciencia, por tu cariño y por hacerme sentir acompañado incluso cuando la distancia se atraviesa. No doy nada de eso por sentado. Lo valoro más de lo que a veces sé decirte, y voy a llevarlo conmigo siempre.</p>
+          <p>Deseo de corazón que este no sea el único cumpleaños que celebremos juntos, sino el primero de muchísimos. Quiero estar a tu lado en los que vienen, verte cumplir tus sueños, aplaudir tus logros, acompañarte en tus días buenos y abrazarte en los no tan buenos. Quiero seguir sumando recuerdos contigo y que, cuando miremos atrás, tengamos una vida llena de historias que nos hagan sonreír.</p>
+          <p>Feliz cumpleaños, mi niña bonita. Gracias por existir, por llegar a mi vida y por ser tú. Eres el amor de mi vida y te amo con todo lo que soy. No quiero perderte; quiero cuidarte, respetarte y construir contigo ese futuro que tantas veces imagino. Hoy y todos los días, aquí estoy para ti.</p>
         </div>
-        <p class="signature">Siempre, tuyo.</p>
-        <p class="letter-ps">P. D. Esta historia todavía tiene muchas páginas por escribir.</p>
+        <p class="signature">Con todo mi amor, hoy y toda la vida.<br>Fabricio.</p>
+        <p class="letter-ps">P. D. Que la vida me regale muchos cumpleaños más a tu lado. Este es solo el comienzo. ♡</p>
       </article>
+    </section>
+      <p>— Elegirnos · <cite>P. D. Todavía te quiero</cite></p>
     </section>
     <section class="song-section" id="cancion">
       <div class="wrap song-layout">
-        <div class="video-frame"><video controls playsinline preload="none" poster="public/foto6.jpeg"
+        <div class="video-frame"><video controls playsinline muted preload="none" poster="public/foto6.jpeg"
             aria-label="Nuestro recuerdo en video">
             <source src="public/video.mp4" type="video/mp4">Tu navegador no puede reproducir este video. <a
               href="public/video.mp4">Descargar el video</a>
@@ -316,6 +362,32 @@
     <section class="little-moments wrap" aria-labelledby="moments-title">
       <div><p class="eyebrow">Palabras a las que volver</p><h2 id="moments-title">Para cuando<br><em>me extrañes.</em></h2><img src="public/botanical.svg" width="90" height="141" alt="" loading="lazy"></div>
       <div class="moment-card"><div id="moment-content" aria-live="polite" aria-atomic="true"><blockquote id="moment-quote"></blockquote><p id="moment-chapter"></p></div><div class="moment-actions"><button id="next-moment" class="text-link" type="button">Otra frase ♡</button><button id="read-moment" class="text-link" type="button">Leer este capítulo →</button></div></div>
+    </section>
+    <section class="movie-quote movie-quote-three wrap" aria-label="Guiño inspirado en Para siempre, Lara Jean">
+      <span class="quote-mark" aria-hidden="true">“</span><blockquote>El futuro me emociona más cuando, al imaginarlo, apareces tú.</blockquote>
+      <p>— Un guiño a <cite>A todos los chicos: Para siempre</cite></p><span class="quote-dedication">No sé dónde nos llevará la vida, pero quiero que sigamos construyendo el camino juntos. ♡</span>
+    </section>
+    <section class="movie-quote movie-quote-extra wrap" aria-label="Guiño romántico inspirado en la trilogía">
+      <span class="quote-mark" aria-hidden="true">“</span><blockquote>Aunque haya kilómetros entre nosotros, sigues siendo parte de mis planes más cercanos.</blockquote>
+    <section class="movie-quote movie-quote-extra wrap" aria-label="Dedicatoria inspirada en la trilogía">
+      <span class="quote-mark" aria-hidden="true">“</span><blockquote>Si pudiera guardar mis sentimientos en sobres, todos llevarían tu nombre y la misma dirección: tu corazón.</blockquote>
+      <p>— Las cartas que sí llegan · <cite>Un guiño a las cartas de Lara Jean</cite></p>
+    </section>
+    <section class="movie-quote movie-quote-extra wrap" aria-label="Dedicatoria inspirada en la trilogía">
+      <span class="quote-mark" aria-hidden="true">“</span><blockquote>No necesito fingir que somos una historia perfecta; me basta con que sigamos siendo sinceros y nos elijamos.</blockquote>
+      <p>— Nuestro trato · <cite>Un guiño a Peter y Lara Jean</cite></p>
+    </section>
+    <section class="movie-quote movie-quote-extra wrap" aria-label="Dedicatoria inspirada en la trilogía">
+      <span class="quote-mark" aria-hidden="true">“</span><blockquote>De todas las citas imaginarias que pude soñar, ninguna supera los ratitos reales que vivo contigo.</blockquote>
+      <p>— La cita que quiero repetir · <cite>Inspirado en la primera película</cite></p>
+    </section>
+    <section class="movie-quote movie-quote-extra wrap" aria-label="Dedicatoria inspirada en la trilogía">
+      <span class="quote-mark" aria-hidden="true">“</span><blockquote>Amarte también es aprender: conocerte de nuevo, escucharte mejor y cuidar lo que estamos construyendo.</blockquote>
+      <p>— Un amor que crece · <cite>Inspirado en P. D. Todavía te quiero</cite></p>
+    </section>
+    <section class="movie-quote movie-quote-extra wrap" aria-label="Dedicatoria inspirada en la trilogía">
+      <span class="quote-mark" aria-hidden="true">“</span><blockquote>Quiero que los cambios y los nuevos caminos no nos hagan olvidar que todavía tenemos muchísimas páginas por escribir juntos.</blockquote>
+      <p>— El siguiente capítulo · <cite>Inspirado en Para siempre, Lara Jean</cite></p>
     </section>
     <section class="closing wrap"><img src="public/flower.svg" alt="" width="45" height="45" loading="lazy">
       <p>Lo mejor de esta historia es que</p>
