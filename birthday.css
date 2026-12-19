@@ -75,3 +75,19 @@ body { background: var(--paper); color: var(--ink); }
   .film-frame { width: 145px; height: 178px; padding: 12px 7px 7px; }
   .filmstrip-footnote { font-size: 17px; }
 }
+
+/* Pequeñas cartas inspiradas en la trilogía favorita de Lara Jean */
+.movie-quote { position: relative; max-width: 880px; margin-inline: auto; padding: 50px clamp(22px,6vw,76px); text-align: center; border-block: 1px solid #d7e8f2; }
+.movie-quote-one { margin-top: 12px; margin-bottom: 18px; }
+.movie-quote-two { margin-top: 20px; margin-bottom: 28px; }
+.movie-quote-three { margin-top: 60px; margin-bottom: 45px; background: linear-gradient(120deg,#e5f5ff,#fff7fa); border: 1px solid #d9eaf4; border-radius: 4px; }
+.movie-quote .quote-mark { display: block; color: #b9dff2; font: 76px/.65 var(--serif); }
+.movie-quote blockquote { margin: 16px auto 12px; color: #526a7c; font: italic 500 clamp(24px,3.4vw,37px)/1.2 var(--serif); }
+.movie-quote p { margin: 0; color: #9b7184; font-size: 11px; letter-spacing: .08em; }
+.movie-quote cite { font-style: italic; letter-spacing: 0; }
+.movie-quote .quote-dedication { display: block; max-width: 56ch; margin: 20px auto 0; color: #718596; font: italic 17px/1.65 var(--serif); }
+@media (max-width: 760px) {
+  .movie-quote { padding: 38px 22px; }
+  .movie-quote blockquote { font-size: 27px; }
+  .movie-quote .quote-dedication { font-size: 16px; }
+}
