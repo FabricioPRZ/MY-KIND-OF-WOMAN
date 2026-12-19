@@ -20,3 +20,17 @@
   .background-player { width: 260px; left: auto; }
 }
 @media print { .background-player { display: none !important; } }
+
+/* Reproductor compartido en todas las páginas de Fabricio + Alondra. */
+#background-player[hidden], #background-player [hidden] { display:none !important; }
+.background-player { position:fixed; z-index:100; right:max(16px,env(safe-area-inset-right)); bottom:max(14px,env(safe-area-inset-bottom)); width:270px; max-width:calc(100% - 28px); color:#294b62; background:rgba(250,253,255,.96); border:1px solid #c6e2f1; border-radius:16px; box-shadow:0 12px 36px #294b6224; backdrop-filter:blur(14px); }
+.music-main { display:flex; align-items:center; gap:10px; padding:8px; }
+.music-main button { flex:0 0 42px; width:42px; height:42px; border:0; border-radius:50%; background:transparent; color:#31576e; font-size:18px; cursor:pointer; }
+#music-toggle { background:#31576e; color:white; font-size:17px; }
+.music-label { flex:1; min-width:0; font:600 12px var(--sans,Arial,sans-serif); letter-spacing:.08em; }
+.music-label small { display:block; margin-top:3px; color:#718797; font-size:10px; font-weight:400; letter-spacing:0; }
+.music-settings { padding:10px 16px 14px; border-top:1px solid #d8eaf3; font:11px var(--sans,Arial,sans-serif); }
+#music-volume { display:block; width:100%; height:32px; accent-color:#6e9ebc; }
+#music-error { margin:0; padding:0 14px 12px; color:#8d536c; font:11px/1.5 var(--sans,Arial,sans-serif); }
+@media(max-width:600px){.background-player{right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:220px}.music-main{gap:6px}.music-label{font-size:11px}}
+@media print{.background-player{display:none!important}}
