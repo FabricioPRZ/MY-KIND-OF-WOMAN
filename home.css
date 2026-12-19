@@ -23,9 +23,7 @@
 .hero-photo{position:absolute;inset:-8%;background:url(public/foto10.jpeg) center 35%/cover}
 .arch:before{content:"";position:absolute;inset:-18px;border:1px solid var(--b3);border-radius:999px 999px 40px 40px;animation:breathe 5s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.035);opacity:.35}}
-.badge{position:absolute;right:-7%;bottom:7%;width:130px;height:130px;animation:spin 22s linear infinite;filter:drop-shadow(0 10px 20px #4a8fb83a)}
-.badge text{font:600 10.5px var(--sans);letter-spacing:.2em;fill:var(--ink)}
-@keyframes spin{to{rotate:360deg}}
+}
 
 .marquee{overflow:hidden;background:var(--b4);color:#fff;padding:14px 0;white-space:nowrap}
 .marquee div{display:inline-flex;gap:3rem;width:max-content;font:italic 500 clamp(22px,3vw,34px) var(--serif);animation:mq 32s linear infinite}
@@ -76,11 +74,10 @@ footer{padding:28px 6vw 110px;display:flex;align-items:center;justify-content:sp
 
 @media(max-width:760px){
  .topbar nav{display:none}
- .hero{grid-template-columns:1fr;gap:34px;padding:92px 24px 60px}.arch{order:-1;width:74%;aspect-ratio:3/3.6}.badge{width:104px;height:104px;right:-9%}
- .hero h1{font-size:clamp(56px,16vw,84px)}
+ .hero{grid-template-columns:1fr;gap:34px;padding:92px 24px 60px}.arch{order:-1;width:74%;aspect-ratio:3/3.6} .hero h1{font-size:clamp(56px,16vw,84px)}
  .welcome-note,.birthday-video-section,.home-letter,.portal-section,.closing-note{padding-top:76px;padding-bottom:76px}
  .letter-quotes{padding:64px 18px}.letter-quotes>div{grid-template-columns:1fr 1fr;gap:10px}.letter-quotes blockquote{font-size:18px;padding:18px 14px}
  .portal-grid{grid-template-columns:1fr 1fr;gap:12px}.portal,.p1{grid-column:auto;min-height:240px;padding:18px}.p1{grid-column:span 2}.portal p{font-size:13px}
  .sparkle-a{right:-14px}.sparkle-b{left:-16px}
 }
-@media(prefers-reduced-motion:reduce){.orb,.hero h1 em,.badge,.marquee div,.birthday-video-frame,.birthday-video-frame:before,.arch:before,.letter-seal,.hero-cta span,.video-sparkle{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.orb,.hero h1 em,.marquee div,.birthday-video-frame,.birthday-video-frame:before,.arch:before,.letter-seal,.hero-cta span,.video-sparkle{animation:none!important}}
