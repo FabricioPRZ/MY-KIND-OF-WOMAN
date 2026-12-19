@@ -190,3 +190,16 @@ main{position:relative}
  .memory-shape-orbit{animation:none!important}
  .memory-photo{transition:none}
 }
+
+
+/* Nuevas esculturas fotográficas tridimensionales */
+.memory-shape[data-shape="torus"] .memory-shape-orbit{animation:memoryTorusSpin 32s linear infinite;transform-style:preserve-3d}
+.memory-shape[data-shape="infinity"] .memory-shape-orbit{animation:memoryInfinitySpin 28s ease-in-out infinite alternate;transform-style:preserve-3d}
+.memory-shape[data-shape="helix"] .memory-shape-orbit{animation:memoryHelixSpin 22s linear infinite;transform-style:preserve-3d}
+.memory-shape[data-shape="galaxy"] .memory-shape-orbit{animation:memoryGalaxySpin 38s linear infinite;transform-style:preserve-3d}
+.memory-shape[data-shape="wave"] .memory-shape-orbit{animation:memoryWaveMotion 7s ease-in-out infinite alternate;transform-style:preserve-3d}
+@keyframes memoryTorusSpin{from{transform:rotateX(58deg) rotateY(0)}to{transform:rotateX(58deg) rotateY(360deg)}}
+@keyframes memoryInfinitySpin{from{transform:rotateZ(-8deg) rotateY(-12deg)}to{transform:rotateZ(8deg) rotateY(12deg)}}
+@keyframes memoryHelixSpin{from{transform:rotateY(0) rotateX(8deg)}to{transform:rotateY(360deg) rotateX(8deg)}}
+@keyframes memoryGalaxySpin{from{transform:rotateZ(0) rotateX(12deg)}to{transform:rotateZ(360deg) rotateX(12deg)}}
+@keyframes memoryWaveMotion{from{transform:rotateY(-12deg) translateY(-5px)}to{transform:rotateY(12deg) translateY(5px)}}
