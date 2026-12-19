@@ -33,7 +33,21 @@
     { type: 'image', src: 'public/foto7.jpeg', alt: 'Un recuerdo de tu infancia' }
   ];
 
-  const visibleVideos = new Set();\n  const videoObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {\n    entries.forEach(entry => {\n      const video = entry.target;\n      if (entry.isIntersecting) {\n        visibleVideos.add(video);\n        if (birthdayVideo.paused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});\n      } else {\n        visibleVideos.delete(video);\n        video.pause();\n      }\n    });\n  }, { rootMargin: '100px' }) : null;\n\n  function frame(item, index) {
+  const visibleVideos = new Set();
+  const videoObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const video = entry.target;
+      if (entry.isIntersecting) {
+        visibleVideos.add(video);
+        if (birthdayVideo.paused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
+      } else {
+        visibleVideos.delete(video);
+        video.pause();
+      }
+    });
+  }, { rootMargin: '100px' }) : null;
+
+  function frame(item, index) {
     const figure = document.createElement('figure');
     figure.className = 'film-frame';
     if (item.type === 'video') {
@@ -42,7 +56,6 @@
       video.muted = true;
       video.defaultMuted = true;
       video.loop = true;
-      video.autoplay = true;
       video.playsInline = true;
       video.preload = 'none';
       video.setAttribute('aria-label', item.alt);
@@ -75,7 +88,7 @@
     document.querySelectorAll('#birthday-filmstrips video').forEach(video => video.pause());
   });
   birthdayVideo.addEventListener('pause', () => {
-    document.querySelectorAll('#birthday-filmstrips video').forEach(video => {
+    visibleVideos.forEach(video => {
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
     });
   });
