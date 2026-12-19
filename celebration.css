@@ -207,3 +207,13 @@ main{position:relative}
 
 /* Cada figura completa un ciclo y cede el lugar a la siguiente. */
 .memory-shape-orbit{animation-duration:10s!important;animation-iteration-count:1!important;animation-fill-mode:both!important}
+
+
+/* Mantener todas las fotografías visibles durante los giros 3D. */
+.memory-photo,
+.memory-photo img{
+  -webkit-backface-visibility: visible !important;
+  backface-visibility: visible !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
