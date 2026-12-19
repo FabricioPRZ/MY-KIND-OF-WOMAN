@@ -243,7 +243,9 @@
       displaySignature(); resizeCanvas(); get('contract-title').focus({ preventScroll: true });
     } else if (next === 'welcome') get('open-contract').focus({ preventScroll: true });
     else {
-      const main = get('contenido'); main.tabIndex = -1; main.focus({ preventScroll: true });
+      const main = get('contenido');
+      if (!main) { window.location.href = 'index.html'; return; }
+      main.tabIndex = -1; main.focus({ preventScroll: true });
       // The existing reader observes its now-visible dimensions and lays out its pages.
     }
   }
