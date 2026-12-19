@@ -33,7 +33,7 @@
     { type: 'image', src: 'public/foto7.jpeg', alt: 'Un recuerdo de tu infancia' }
   ];
 
-  function frame(item, index) {
+  const visibleVideos = new Set();\n  const videoObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {\n    entries.forEach(entry => {\n      const video = entry.target;\n      if (entry.isIntersecting) {\n        visibleVideos.add(video);\n        if (birthdayVideo.paused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});\n      } else {\n        visibleVideos.delete(video);\n        video.pause();\n      }\n    });\n  }, { rootMargin: '100px' }) : null;\n\n  function frame(item, index) {
     const figure = document.createElement('figure');
     figure.className = 'film-frame';
     if (item.type === 'video') {
@@ -44,7 +44,7 @@
       video.loop = true;
       video.autoplay = true;
       video.playsInline = true;
-      video.preload = 'metadata';
+      video.preload = 'none';
       video.setAttribute('aria-label', item.alt);
       video.setAttribute('tabindex', '-1');
       video.addEventListener('loadedmetadata', () => { video.currentTime = 0; }, { once: true });
