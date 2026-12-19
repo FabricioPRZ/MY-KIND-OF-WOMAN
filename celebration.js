@@ -93,13 +93,28 @@ document.addEventListener('DOMContentLoaded',()=>{
     frame.style.zIndex=String(Math.round(z+500));
    });
   };
-  let current=0;arrange(shapeOrder[current]);
-  shapeButton.addEventListener('click',()=>{
+  let current=0;
+  const updateShapeLabel=()=>{
+   shapeHint.textContent=shapeNames[shapeOrder[current]]+' · CAMBIO AUTOMÁTICO';
+   shapeButton.setAttribute('aria-label','Figura actual: '+shapeNames[shapeOrder[current]]+'. Toca para avanzar');
+  };
+  const showNextShape=()=>{
    current=(current+1)%shapeOrder.length;
    arrange(shapeOrder[current]);
-   shapeHint.textContent=shapeNames[shapeOrder[current]]+' · TOCA PARA CAMBIAR DE FIGURA';
-   shapeButton.setAttribute('aria-label','Figura actual: '+shapeNames[shapeOrder[current]]+'. Toca para cambiar');
+   updateShapeLabel();
+   // Reinicia la animación para que cada figura complete su propio ciclo.
+   void shapeOrbit.offsetWidth;
+  };
+  arrange(shapeOrder[current]);
+  updateShapeLabel();
+  shapeOrbit.addEventListener('animationend',event=>{
+   if(event.target===shapeOrbit) showNextShape();
   });
+  // Si el dispositivo reduce movimiento, conserva la secuencia sin animaciones CSS.
+  if(reduce){
+   window.setInterval(showNextShape,10000);
+  }
+  shapeButton.addEventListener('click',showNextShape);
  }
  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!reduceMotion){const layer=document.createElement('div');layer.className='birthday-sparkles';layer.setAttribute('aria-hidden','true');const colors=['#8dc8e8','#f0b8cf','#f4d98d','#ffffff','#a9d9e8'];for(let i=0;i<30;i++){const bit=document.createElement('i');bit.style.left=(i*37%100)+'%';bit.style.setProperty('--confetti',colors[i%colors.length]);bit.style.setProperty('--fall',(9+(i%9))+'s');bit.style.setProperty('--delay',(-i*.83)+'s');bit.style.setProperty('--spin',(i*41)+'deg');bit.style.setProperty('--sway',((i%2?1:-1)*(18+i%55))+'px');layer.append(bit)}document.body.append(layer)}
