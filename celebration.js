@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;const photo=hero.querySelector('.hero-photo');if(photo)photo.style.transform='scale(1.06) translate('+(-x*9)+'px,'+(-y*7)+'px)'});
   hero.addEventListener('pointerleave',()=>{const photo=hero.querySelector('.hero-photo');if(photo)photo.style.transform='scale(1.035)'});
  }
- const photos=[10,14,11,16,9,15,13,12,3,5,6,4,1,2,8,7];
+ const photos=['IMG-20260430-WA0007.jpg','IMG-20260430-WA0008.jpg','IMG_20260915_233126_100.webp','IMG_20261029_194503_382.webp','IMG_20261029_194541_884.webp',...Array.from({length:16},(_,i)=>'foto'+(i+1)+'.jpeg')];
  const shape=document.getElementById('memory-shape');
  const shapeOrbit=document.getElementById('memory-shape-orbit');
  const shapeButton=document.getElementById('memory-shape-button');
@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(shape&&shapeOrbit&&shapeButton){
   photos.forEach((photo,index)=>{
    const frame=document.createElement('span');frame.className='memory-photo';
-   const img=document.createElement('img');img.src='public/foto'+photo+'.jpeg';img.alt='Recuerdo '+(index+1);img.loading='eager';img.decoding='async';
+   const img=document.createElement('img');img.src='public/'+photo;img.alt='Recuerdo '+(index+1);img.loading='eager';img.decoding='async';
    frame.append(img);shapeOrbit.append(frame);
   });
   const frames=[...shapeOrbit.children];
