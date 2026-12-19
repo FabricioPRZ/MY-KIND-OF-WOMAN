@@ -203,3 +203,7 @@ main{position:relative}
 @keyframes memoryHelixSpin{from{transform:rotateY(0) rotateX(8deg)}to{transform:rotateY(360deg) rotateX(8deg)}}
 @keyframes memoryGalaxySpin{from{transform:rotateZ(0) rotateX(12deg)}to{transform:rotateZ(360deg) rotateX(12deg)}}
 @keyframes memoryWaveMotion{from{transform:rotateY(-12deg) translateY(-5px)}to{transform:rotateY(12deg) translateY(5px)}}
+
+
+/* Cada figura completa un ciclo y cede el lugar a la siguiente. */
+.memory-shape-orbit{animation-duration:10s!important;animation-iteration-count:1!important;animation-fill-mode:both!important}
